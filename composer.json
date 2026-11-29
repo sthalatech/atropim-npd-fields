@@ -29,5 +29,8 @@
         "description": {
             "default": "New product development fields, conditional field rules and category specifications."
         }
+    },
+    "scripts": {
+        "validate": "sh validate.sh"
     }
 }

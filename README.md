@@ -41,6 +41,8 @@ Category attributes are configuration data, not source data. See [docs-specs.md]
 
 Product NPD values are `virtualField` values stored in AtroCore's existing Product `data` JSON column. No database migration, custom entity or core override is used.
 
+Validation is intentionally local and release-gated. Run `./validate.sh` (or `composer run validate`) before pushing a release. It checks every `app/**/*.json` with `python3 -m json.tool` and every `app/**/*.php` with `php -l`. GitHub Actions is not used because the publishing token does not have the `workflow` scope required to manage workflow files.
+
 ## License
 
 GPL-3.0 © Sthala
