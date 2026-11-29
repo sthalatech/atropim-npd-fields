@@ -1,0 +1,7 @@
+{
+  "fields": {
+    "type": {
+      "options": ["__APPEND__", "npdSpec"]
+    }
+  }
+}

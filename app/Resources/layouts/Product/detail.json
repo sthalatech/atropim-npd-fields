@@ -1,0 +1,62 @@
+[
+  {
+    "label": "NPD Identity",
+    "style": "default",
+    "rows": [
+      [{"name": "npdStage"}, {"name": "npdYear"}],
+      [{"name": "npdOwner"}, {"name": "npdPriority"}]
+    ]
+  },
+  {
+    "label": "NPD Business Case",
+    "style": "default",
+    "rows": [
+      [{"name": "npdBrandFitNote"}, {"name": "npdTargetChannel"}],
+      [{"name": "npdTargetMrp"}, {"name": "npdTargetCost"}],
+      [{"name": "npdTargetMargin"}, {"name": "npdRevenueEstimate"}]
+    ]
+  },
+  {
+    "label": "NPD Development",
+    "style": "default",
+    "rows": [
+      [{"name": "npdVendors"}, {"name": "npdSampleDates"}],
+      [{"name": "npdOpenTasks"}, false]
+    ]
+  },
+  {
+    "label": "NPD Commercials",
+    "style": "default",
+    "rows": [
+      [{"name": "npdFinalCost"}, {"name": "npdFinalMrp"}],
+      [{"name": "npdFinalMargin"}, {"name": "npdMoq"}],
+      [{"name": "npdLeadTimeDays"}, {"name": "npdFirstBuyQuantity"}]
+    ]
+  },
+  {
+    "label": "NPD Launch",
+    "style": "default",
+    "rows": [
+      [{"name": "npdDescription"}, {"name": "npdClaims"}],
+      [{"name": "npdTurnaroundTime"}, {"name": "npdAnnualProjection"}]
+    ]
+  },
+  {
+    "label": "NPD Handover",
+    "style": "default",
+    "rows": [
+      [{"name": "npdSku"}, {"name": "npdBarcode"}],
+      [{"name": "npdOdooItemCreated"}, {"name": "npdHandoverDate"}]
+    ]
+  },
+  {
+    "label": "NPD Approval and Review",
+    "style": "default",
+    "rows": [
+      [{"name": "npdApprovedBy"}, {"name": "npdApprovedAt"}],
+      [{"name": "npdReviewer"}, {"name": "npdReviewDecision"}],
+      [{"name": "npdActualSales"}, {"name": "npdActualMargin"}],
+      [{"name": "npdReturns"}, {"name": "npdReason"}]
+    ]
+  }
+]

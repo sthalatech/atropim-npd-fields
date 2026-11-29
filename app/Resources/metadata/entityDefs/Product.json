@@ -1,0 +1,311 @@
+{
+  "fields": {
+    "npdStage": {
+      "type": "enum",
+      "virtualField": true,
+      "default": "idea",
+      "options": [
+        "idea",
+        "shortlisted",
+        "inDevelopment",
+        "specsFrozen",
+        "launchApproved",
+        "handedOver",
+        "postLaunchReview",
+        "onHold",
+        "dropped"
+      ],
+      "optionColors": [
+        "8E9EAB",
+        "00BFFF",
+        "004DFF",
+        "800080",
+        "FF8C00",
+        "00FF00",
+        "20B2AA",
+        "FFD700",
+        "FF0000"
+      ]
+    },
+    "npdYear": {
+      "type": "int",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["shortlisted", "inDevelopment", "specsFrozen", "launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdPriority": {
+      "type": "enum",
+      "virtualField": true,
+      "options": ["low", "medium", "high"]
+    },
+    "npdOwner": {
+      "type": "link",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["shortlisted", "inDevelopment", "specsFrozen", "launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdBrandFitNote": {"type": "text", "virtualField": true},
+    "npdTargetChannel": {"type": "varchar", "virtualField": true},
+    "npdTargetMrp": {
+      "type": "float",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["shortlisted", "inDevelopment", "specsFrozen", "launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdTargetCost": {
+      "type": "float",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["shortlisted", "inDevelopment", "specsFrozen", "launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdTargetMargin": {"type": "float", "virtualField": true},
+    "npdRevenueEstimate": {
+      "type": "float",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["shortlisted", "inDevelopment", "specsFrozen", "launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdVendors": {"type": "text", "virtualField": true},
+    "npdSampleDates": {"type": "text", "virtualField": true},
+    "npdOpenTasks": {"type": "text", "virtualField": true},
+    "npdFinalCost": {
+      "type": "float",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["specsFrozen", "launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        },
+        "protected": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdFinalMrp": {
+      "type": "float",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["specsFrozen", "launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        },
+        "protected": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdFinalMargin": {
+      "type": "float",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["specsFrozen", "launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        },
+        "protected": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdMoq": {
+      "type": "int",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["specsFrozen", "launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        },
+        "protected": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdLeadTimeDays": {
+      "type": "int",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["specsFrozen", "launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        },
+        "protected": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdFirstBuyQuantity": {
+      "type": "int",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdPlannedLaunchDate": {"type": "date", "virtualField": true},
+    "npdDescription": {"type": "text", "virtualField": true, "isMultilang": true},
+    "npdClaims": {"type": "text", "virtualField": true, "isMultilang": true},
+    "npdTurnaroundTime": {"type": "varchar", "virtualField": true},
+    "npdAnnualProjection": {
+      "type": "float",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["launchApproved", "handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdSku": {
+      "type": "varchar",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdBarcode": {
+      "type": "varchar",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdOdooItemCreated": {
+      "type": "bool",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdHandoverDate": {
+      "type": "date",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["handedOver", "postLaunchReview"]}
+          ]
+        }
+      }
+    },
+    "npdReviewer": {
+      "type": "link",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "equals", "attribute": "npdStage", "value": "postLaunchReview"}
+          ]
+        }
+      }
+    },
+    "npdActualSales": {
+      "type": "float",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "equals", "attribute": "npdStage", "value": "postLaunchReview"}
+          ]
+        }
+      }
+    },
+    "npdActualMargin": {
+      "type": "float",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "equals", "attribute": "npdStage", "value": "postLaunchReview"}
+          ]
+        }
+      }
+    },
+    "npdReturns": {"type": "int", "virtualField": true},
+    "npdReviewDecision": {
+      "type": "enum",
+      "virtualField": true,
+      "options": ["continue", "fix", "discontinue"],
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "equals", "attribute": "npdStage", "value": "postLaunchReview"}
+          ]
+        }
+      }
+    },
+    "npdApprovedBy": {"type": "link", "virtualField": true},
+    "npdApprovedAt": {"type": "datetime", "virtualField": true},
+    "npdReason": {
+      "type": "text",
+      "virtualField": true,
+      "conditionalProperties": {
+        "required": {
+          "conditionGroup": [
+            {"type": "in", "attribute": "npdStage", "value": ["onHold", "dropped"]}
+          ]
+        }
+      }
+    }
+  },
+  "links": {
+    "npdOwner": {"type": "belongsTo", "entity": "User"},
+    "npdReviewer": {"type": "belongsTo", "entity": "User"},
+    "npdApprovedBy": {"type": "belongsTo", "entity": "User"}
+  }
+}

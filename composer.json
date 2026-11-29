@@ -1,0 +1,33 @@
+{
+    "name": "sthalatech/atropim-npd-fields",
+    "description": "New product development fields, conditions and category specifications for AtroPIM.",
+    "type": "library",
+    "license": "GPL-3.0-only",
+    "homepage": "https://github.com/sthalatech/atropim-npd-fields",
+    "minimum-stability": "stable",
+    "require": {
+        "php": ">=8.4",
+        "atrocore/core": ">=2.3.6",
+        "atrocore/pim": ">=1.16.3"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/atrocore/atrocore"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "NpdFields\\": "app/"
+        }
+    },
+    "extra": {
+        "atroId": "NpdFields",
+        "name": {
+            "default": "NPD Fields"
+        },
+        "description": {
+            "default": "New product development fields, conditional field rules and category specifications."
+        }
+    }
+}
