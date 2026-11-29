@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-find app -name '*.json' -print0 | xargs -0 -n1 python3 -m json.tool >/dev/null
-find app -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
+find app -name '*.json' -exec sh -c 'for f do python3 -m json.tool "$f" >/dev/null || exit 1; done' sh {} +
+find app -name '*.php' -exec sh -c 'for f do php -l "$f" >/dev/null || exit 1; done' sh {} +
 
 echo "Validation passed."
