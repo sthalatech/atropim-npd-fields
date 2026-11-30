@@ -4,6 +4,7 @@
       "type": "enum",
       "virtualField": true,
       "default": "idea",
+      "view": "npd-fields:views/product/fields/npd-stage",
       "options": [
         "idea",
         "shortlisted",
@@ -25,7 +26,8 @@
         "20B2AA",
         "FFD700",
         "FF0000"
-      ]
+      ],
+      "filterDisabled": false
     },
     "npdYear": {
       "type": "int",

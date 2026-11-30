@@ -39,6 +39,7 @@
     "npdStageBeforeHold": "Stage before hold"
   },
   "options": {
+    "npdStage": "NPD Stage",
     "idea": "Idea",
     "shortlisted": "Shortlisted",
     "inDevelopment": "In development",

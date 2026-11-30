@@ -10,6 +10,6 @@ class Module extends AbstractModule
 {
     public static function getLoadOrder(): int
     {
-        return 9100;
+        return 9990;
     }
 }

@@ -1,0 +1,5 @@
+{
+  "views": {
+    "detail": "npd-fields:views/product/detail"
+  }
+}
