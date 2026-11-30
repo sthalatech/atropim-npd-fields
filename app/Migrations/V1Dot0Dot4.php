@@ -28,10 +28,15 @@ class V1Dot0Dot4 extends Base
             'condition' => 'and',
             'rules' => [
                 [
-                    'type' => 'or',
+                    'type' => 'and',
                     'value' => [
-                        ['type' => 'in', 'attribute' => 'npdStage', 'value' => ['handedOver', 'postLaunchReview']],
-                        ['type' => 'equals', 'attribute' => 'status', 'value' => 'ready'],
+                        [
+                            'type' => 'or',
+                            'value' => [
+                                ['attribute' => 'npdStage', 'type' => 'in', 'value' => ['handedOver', 'postLaunchReview']],
+                                ['attribute' => 'status', 'type' => 'equals', 'value' => 'ready'],
+                            ],
+                        ],
                     ],
                 ],
             ],

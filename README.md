@@ -33,6 +33,8 @@ Run `php composer.phar update` from the AtroPIM root as the web-server user, the
 - Identity, business case, development, commercial, launch, handover, approval and review fields.
 - Native Conditional Properties for stage-based required fields and protected specs/commercials.
 - Product detail and list layouts.
+- A colored NPD Stage badge in the Product detail header.
+- `NPD — In production` public product filter for handed-over, post-launch-review, or ready products.
 - `NPD Spec` classification type for category specifications.
 
 Category attributes are configuration data, not source data. See [docs-specs.md](docs-specs.md) for the attribute sets and saved searches to create in the UI.
