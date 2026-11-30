@@ -21,7 +21,7 @@ Espo.define('npd-fields:views/product/detail', 'pim:views/product/detail', funct
                     .replace(/"/g, '&quot;')
                     .replace(/'/g, '&#39;');
             };
-            const text = label.html ? String(label.html) : escapeHtml(label.label);
+            const text = escapeHtml(label.label);
             const options = this.getMetadata().get(['entityDefs', 'Product', 'fields', 'npdStage', 'options']) || [];
             const colors = this.getMetadata().get(['entityDefs', 'Product', 'fields', 'npdStage', 'optionColors']) || [];
             const color = colors[options.indexOf(stage)] || '6c757d';
