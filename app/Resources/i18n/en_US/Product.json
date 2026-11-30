@@ -35,7 +35,8 @@
     "npdReviewDecision": "Review Decision",
     "npdApprovedBy": "Approved By",
     "npdApprovedAt": "Approved On",
-    "npdReason": "Reason"
+    "npdReason": "Reason",
+    "npdStageBeforeHold": "Stage before hold"
   },
   "options": {
     "idea": "Idea",
