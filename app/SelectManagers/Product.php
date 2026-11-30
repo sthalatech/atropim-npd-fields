@@ -14,26 +14,35 @@ class Product extends BaseProductSelectManager
         $values = is_array($values) ? array_values(array_filter($values, 'is_scalar')) : ($values === null ? [] : [$values]);
         $type = (string) ($item['type'] ?? 'equals');
 
-        if ($values === []) {
-            return ['sql' => '1=0', 'parameters' => []];
-        }
-
         $expression = "(t1.data::jsonb #>> '{field,npdStage}')";
-        $parameters = [];
-        $parts = [];
-        $negative = in_array($type, ['notEquals', 'notIn'], true);
         $keyPrefix = 'npd_stage_' . bin2hex(random_bytes(4)) . '_';
 
-        foreach ($values as $index => $value) {
-            $key = $keyPrefix . $index;
-            $parameters[$key] = (string) $value;
-            $parts[] = $expression . ' = :' . $key;
+        if (in_array($type, ['isEmpty', 'isNull'], true)) {
+            $sql = $expression . ' IS NULL OR ' . $expression . " = ''";
+        } elseif (in_array($type, ['isNotEmpty', 'isNotNull'], true)) {
+            $sql = $expression . ' IS NOT NULL AND ' . $expression . " <> ''";
+        } else {
+            if ($values === []) {
+                return ['sql' => '1=0', 'parameters' => []];
+            }
+
+            $parameters = [];
+            $parts = [];
+            $negative = in_array($type, ['notEquals', 'notIn'], true);
+
+            foreach ($values as $index => $value) {
+                $key = $keyPrefix . $index;
+                $parameters[$key] = (string) $value;
+                $parts[] = $expression . ' = :' . $key;
+            }
+
+            $sql = ($negative ? 'NOT (' : '(') . implode(' OR ', $parts) . ')';
         }
 
         return [
             'innerSql' => [
-                'sql' => ($negative ? 'NOT (' : '(') . implode(' OR ', $parts) . ')',
-                'parameters' => $parameters,
+                'sql' => '(' . $sql . ')',
+                'parameters' => $parameters ?? [],
             ],
         ];
     }
