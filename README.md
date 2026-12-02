@@ -1,3 +1,8 @@
+> **Archived (2026-12).** This module has been merged into [sthalatech/atropim-catalog](https://github.com/sthalatech/atropim-catalog)
+> (module `Catalog`, v1.0.0+), which declares `replace: sthalatech/atropim-npd-fields`. NPD v2 moved the descriptive NPD fields
+> to catalog attributes. To upgrade an instance running this module, follow `docs/npd.md` in atropim-catalog
+> (run `tools/npd-v1-snapshot.sql` **before** swapping packages). v1.0.7 is the last release here.
+
 # atropim-npd-fields
 
 Declarative new product development (NPD) fields, conditional field rules and category specifications for [AtroPIM / AtroCore](https://www.atrocore.com).
